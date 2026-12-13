@@ -9,7 +9,7 @@
 
 ### 👉 [Voir l'arène en direct](https://julien-dubuc.github.io/robot-trading-ia/)
 
-[![Aperçu de l'Arène Trading IA](docs/assets/partage.jpg)](https://julien-dubuc.github.io/robot-trading-ia/)
+[![Aperçu de l'Arène Trading IA](docs/assets/hero.webp)](https://julien-dubuc.github.io/robot-trading-ia/)
 
 ---
 
