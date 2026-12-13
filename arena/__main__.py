@@ -17,7 +17,7 @@ import time
 from datetime import datetime, timezone
 
 from . import classement, donnees, ia, joueurs
-from .config import DATA_DIR, UNIVERS
+from .config import DATA_DIR, JOUEURS, UNIVERS
 
 FICHIER_MANCHES = DATA_DIR / "manches.json"
 FICHIER_CLASSEMENT = DATA_DIR / "classement.json"
@@ -73,8 +73,7 @@ def ouvrir(etat: dict, historiques: dict, aujourd_hui: str, avec_ia: bool) -> di
         if not llm_ok:
             print("⚠️  LLM indisponible : le Comité IA ne jouera pas ce soir.")
     manche = {"id": len(etat["manches"]) + 1, "date": aujourd_hui, "statut": "ouverte",
-              "actifs": {}, "paris": {j: {} for j in
-                                      ["ia", "presse", "suiveur", "contrarien", "singe", "paresseux"]},
+              "actifs": {}, "paris": {j["id"]: {} for j in JOUEURS},
               "resultats": None, "date_resultat": None}
     debut = time.monotonic()
     for a in UNIVERS:
@@ -99,7 +98,9 @@ def ouvrir(etat: dict, historiques: dict, aujourd_hui: str, avec_ia: bool) -> di
             "paresseux": joueurs.paresseux(),
             "presse": joueurs.presse(senti),
             "ia": joueurs.comite_ia(a["nom"], t, ind, senti, llm_ok),
+            "astrologue": joueurs.astrologue(aujourd_hui),
         }
+        paris["mouton"] = joueurs.mouton(list(paris.values()))
         resume = []
         for jid, pari in paris.items():
             if pari is not None:
@@ -133,6 +134,11 @@ def main():
 
     print("📥 Téléchargement des prix…")
     historiques = donnees.historiques([a["ticker"] for a in UNIVERS], "2y")
+    # Lancée en journée (push, bouton manuel), la soirée ignore la séance du jour, encore
+    # en cours : paris et notation se font toujours sur des cours de clôture complets.
+    maintenant = datetime.now(timezone.utc)
+    if (maintenant.hour, maintenant.minute) < (21, 30):
+        historiques = {t: c[c.index.strftime("%Y-%m-%d") < aujourd_hui] for t, c in historiques.items()}
 
     ouverte = next((m for m in etat["manches"] if m["statut"] == "ouverte"), None)
     if ouverte:

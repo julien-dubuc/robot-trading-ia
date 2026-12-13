@@ -82,6 +82,27 @@ JOUEURS = [
     },
 ]
 
+JOUEURS += [
+    {
+        "id": "astrologue",
+        "nom": "L'Astrologue",
+        "avatar": "🔮",
+        "couleur": "#ec4899",
+        "slogan": "Les astres ne mentent jamais.",
+        "methode": "Suit la Lune : croissante → achat de tout, décroissante → vente de tout, "
+                   "pleine ou nouvelle lune → il attend. Aussi sérieux qu'il en a l'air.",
+    },
+    {
+        "id": "mouton",
+        "nom": "Le Mouton",
+        "avatar": "🐑",
+        "couleur": "#a3e635",
+        "slogan": "Je fais comme tout le monde.",
+        "methode": "Regarde les paris des autres joueurs et suit la majorité. "
+                   "En cas d'égalité, il n'ose rien faire.",
+    },
+]
+
 # Modèles d'IA open source (aucune clé nécessaire)
 MODELE_SENTIMENT = "ProsusAI/finbert"
 MODELE_LLM = "Qwen/Qwen2.5-3B-Instruct"

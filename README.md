@@ -17,7 +17,7 @@
 
 Les démos « IA de trading » affichent souvent un verdict du type « ACHETER, conviction 85 % ». Personne ne sait si c'est juste.
 
-Ici, on le vérifie. Chaque soir, 6 joueurs parient sur les mêmes 10 actifs (Apple, Nvidia, Tesla, LVMH, Airbus, Bitcoin…). Le lendemain, on compare aux vrais prix de clôture. Chaque soirée est enregistrée par un commit automatique : l'historique est public et ne peut pas être retouché en douce.
+Ici, on le vérifie. Chaque soir, 8 joueurs parient sur les mêmes 10 actifs (Apple, Nvidia, Tesla, LVMH, Airbus, Bitcoin…). Le lendemain, on compare aux vrais prix de clôture. Chaque soirée est enregistrée par un commit automatique : l'historique est public et ne peut pas être retouché en douce.
 
 | Joueur | Stratégie |
 |---|---|
@@ -27,6 +27,8 @@ Ici, on le vérifie. Chaque soir, 6 joueurs parient sur les mêmes 10 actifs (Ap
 | 🙃 **Le Contrarien** | RSI : survendu, il achète. Suracheté, il vend |
 | 🐒 **Le Singe** | Hasard pur, mais reproductible : le tirage dépend de la date |
 | 😴 **Le Paresseux** | Parie toujours à la hausse. C'est la référence à battre |
+| 🔮 **L'Astrologue** | Suit la Lune : croissante, il achète, décroissante, il vend |
+| 🐑 **Le Mouton** | Suit la majorité des autres joueurs |
 
 **Pourquoi un test en direct ?** Un LLM a lu internet pendant son entraînement : il « connaît » déjà le passé. Le tester sur des données historiques, c'est lui donner les réponses de l'examen. La seule épreuve honnête, c'est de le faire parier sur un futur que personne ne connaît encore.
 
@@ -46,7 +48,7 @@ Ici, on le vérifie. Chaque soir, 6 joueurs parient sur les mêmes 10 actifs (Ap
 Chaque soir de semaine, vers 23 h 30 (heure de Paris), GitHub Actions :
   1. télécharge les prix des 10 actifs en une requête (Yahoo Finance) et les titres de presse
   2. note la manche de la veille avec les vrais prix de clôture
-  3. fait parier les 6 joueurs pour la manche suivante
+  3. fait parier les 8 joueurs pour la manche suivante
        └─ IA : FinBERT (presse) + indicateurs + Qwen 2.5 3B (décision), sur processeur
   4. enregistre tout dans docs/data/*.json (commit automatique = historique public)
   5. republie le site sur GitHub Pages

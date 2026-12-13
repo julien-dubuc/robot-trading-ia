@@ -124,6 +124,13 @@ h3 { font-size: 1.15rem; margin-bottom: 4px; }
   border: 1px solid color-mix(in srgb, var(--c) 50%, transparent);
 }
 .pod.first .pod-block { height: 150px; } .pod.second .pod-block { height: 105px; } .pod.third .pod-block { height: 75px; }
+.podium.is-depart { min-height: 0; display: block; }
+.depart { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 12px; padding: 26px 18px; border-radius: 24px;
+  background: radial-gradient(ellipse at center, rgba(139,92,246,.12), transparent 70%); border: 1px dashed rgba(255,255,255,.1); }
+.depart-j { display: flex; flex-direction: column; align-items: center; text-align: center; animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+.depart-j .pod-avatar { width: 70px; height: 70px; font-size: 36px; margin-bottom: 8px; }
+.depart-j .pod-name { font-size: 13px; line-height: 1.2; }
+.depart-cap { font: 600 12px var(--mono); color: var(--muted); margin-top: 3px; }
 .podium-note { color: var(--muted); font-size: 13px; margin-top: 14px; }
 
 /* ---------- Comment ça marche ---------- */
@@ -333,6 +340,9 @@ td.tot { font: 700 14px var(--mono); text-align: right; padding-left: 10px; whit
   .hstat { min-width: 0; flex: 1 1 40%; }
   .btn-up, .btn-down { min-width: 0; flex: 1; }
   .podium { min-height: 300px; gap: 8px; }
+  .depart { grid-template-columns: repeat(4, 1fr); gap: 16px 4px; padding: 18px 6px; }
+  .depart-j .pod-avatar { width: 54px; height: 54px; font-size: 28px; }
+  .depart-j .pod-name { font-size: 11px; }
   .pod-avatar { width: 64px; height: 64px; font-size: 34px; }
   .pod.first .pod-avatar { width: 80px; height: 80px; font-size: 44px; }
 }

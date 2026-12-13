@@ -32,7 +32,7 @@ function tick() {
 function renderHero(d) {
   const [a, b, c] = d.joueurs;
   $("#stat-manches").textContent = d.nb_manches;
-  $("#stat-leader").textContent = d.nb_manches ? `${a.avatar} ${a.nom.replace(/^L[ea] /, "")}` : "Personne";
+  $("#stat-leader").textContent = d.nb_manches ? `${a.avatar} ${a.nom.replace(/^L[ea'] ?/, "")}` : "Ex æquo";
   const debut = new Date(d.saison_debut + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
   $("#saison-label").textContent = `SAISON 1 · DEPUIS LE ${debut.toUpperCase()}`;
   const pod = (j, place, n) => `
@@ -42,10 +42,22 @@ function renderHero(d) {
       <div class="pod-perf ${cls(j.perf)}">${pct(j.perf)}</div>
       <div class="pod-block">${n}</div>
     </div>`;
-  $("#podium").innerHTML = pod(b, "second", 2) + pod(a, "first", 1) + pod(c, "third", 3);
+  if (!d.nb_manches) {
+    // Avant la première manche notée : tous les joueurs sur la ligne de départ
+    $("#podium").innerHTML = `<div class="depart">${d.joueurs.map((j, i) => `
+      <div class="depart-j" style="--c:${j.couleur};animation-delay:${i * 70}ms">
+        <div class="pod-avatar">${j.avatar}</div>
+        <div class="pod-name">${esc(j.nom)}</div>
+        <div class="depart-cap">10 000 €</div>
+      </div>`).join("")}</div>`;
+    $("#podium").classList.add("is-depart");
+  } else {
+    $("#podium").classList.remove("is-depart");
+    $("#podium").innerHTML = pod(b, "second", 2) + pod(a, "first", 1) + pod(c, "third", 3);
+  }
   const ia = d.joueurs.find(j => j.id === "ia");
   $("#podium-note").innerHTML = !d.nb_manches
-    ? "La saison démarre : tout le monde est à 10 000 €. Premiers résultats après la prochaine soirée."
+    ? `🏁 ${d.joueurs.length} joueurs sur la ligne de départ. ${d.manche_ouverte ? "Les premiers paris sont placés : " : ""}verdict à la prochaine soirée de semaine.`
     : `🤖 Le Comité IA est <b>${ia.rang}${ia.rang === 1 ? "er" : "e"}</b> sur ${d.joueurs.length}${ia.rang > d.joueurs.findIndex(j => j.id === "singe") + 1 ? ", derrière le singe 🐒" : ""}.`;
 }
 

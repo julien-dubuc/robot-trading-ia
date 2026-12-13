@@ -10,7 +10,9 @@ on:
   workflow_dispatch: # bouton « Run workflow » pour lancer à la main
   push:
     branches: [main]
-    paths: ["docs/**", "!docs/data/**"] # republie le site quand tu modifies son code
+    # Modifier le code relance une soirée tout de suite (sans risque : une soirée
+    # relancée ne note ni n'ouvre deux fois la même manche). Modifier le site le republie.
+    paths: ["arena/**", "requirements.txt", ".github/workflows/**", "docs/**", "!docs/data/**"]
 
 permissions:
   contents: write
@@ -23,7 +25,6 @@ concurrency:
 
 jobs:
   soiree:
-    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 75
     env:
@@ -68,17 +69,11 @@ jobs:
 
   publier-site:
     needs: soiree
-    if: always() && (needs.soiree.result == 'success' || github.event_name == 'push')
+    if: always() && needs.soiree.result == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deploiement.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-        if: github.event_name == 'push'
-      - uses: actions/upload-pages-artifact@v3
-        if: github.event_name == 'push'
-        with:
-          path: docs
       - id: deploiement
         uses: actions/deploy-pages@v4
