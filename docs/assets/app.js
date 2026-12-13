@@ -217,6 +217,6 @@ window.CLASSEMENT
     renderAll();
   })
   .catch(() => {
-    $("#classement").insertAdjacentHTML("afterbegin", `<div class="banner">⏳ L'arène n'a pas encore ouvert : la première soirée n'a pas eu lieu. Reviens après le premier passage du robot !</div>`);
+    $("#classement").insertAdjacentHTML("afterbegin", `<div class="banner">⏳ Les premiers paris arrivent après la prochaine soirée du robot (en semaine, vers 23 h 30). En attendant, <a href="#defi">🎮 joue au défi</a> : il marche déjà !</div>`);
     $("#podium-note").textContent = "La saison n'a pas encore commencé.";
   });
