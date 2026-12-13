@@ -119,4 +119,4 @@ python -m http.server -d docs    # puis ouvrir http://localhost:8000
 
 ⚠️ **Expérience éducative.** Le capital est virtuel et aucun ordre n'est passé. Rien ici n'est un conseil d'investissement.
 
-👨‍💻 Un projet de **Julien Dubuc** · [LinkedIn](https://www.linkedin.com/in/julien-dubuc14/) · [Portfolio](https://julien-dbc.github.io/portfolio/)
+👨‍💻 Un projet de **Julien Dubuc** · [LinkedIn](https://www.linkedin.com/in/julien-dubuc14/) · [Portfolio](https://julien-dubuc.github.io/portfolio/)
