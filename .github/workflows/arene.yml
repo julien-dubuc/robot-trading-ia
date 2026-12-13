@@ -1,0 +1,84 @@
+# Le robot de l'Arène Trading IA. Chaque soir de semaine, il note la manche de la veille,
+# fait parier les joueurs, enregistre les résultats et met le site à jour.
+# Aucune clé d'API : l'IA (FinBERT + Qwen 2.5) tourne sur le processeur de la machine GitHub.
+
+name: Soirée de l'arène
+
+on:
+  schedule:
+    - cron: "30 22 * * 1-5" # 22 h 30 UTC = 23 h 30 à Paris en hiver, après la clôture de Wall Street
+  workflow_dispatch: # bouton « Run workflow » pour lancer à la main
+  push:
+    branches: [main]
+    paths: ["docs/**", "!docs/data/**"] # republie le site quand tu modifies son code
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: arene
+  cancel-in-progress: false
+
+jobs:
+  soiree:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      TOKENIZERS_PARALLELISM: "false"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer les dépendances (torch en version CPU, 5 fois plus légère)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+
+      - name: Récupérer les modèles d'IA en cache (FinBERT + Qwen)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: modeles-ia-${{ hashFiles('arena/config.py') }}
+          restore-keys: modeles-ia-
+
+      - name: Lancer la soirée
+        run: python -m arena
+
+      - name: Enregistrer les résultats
+        run: |
+          git config user.name "arene-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          git diff --cached --quiet && exit 0
+          git commit -m "🏟️ Soirée du $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  publier-site:
+    needs: soiree
+    if: always() && (needs.soiree.result == 'success' || github.event_name == 'push')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'push'
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name == 'push'
+        with:
+          path: docs
+      - id: deploiement
+        uses: actions/deploy-pages@v4

@@ -1,6 +1,5 @@
-streamlit
-google-genai
-python-dotenv
-yfinance
-googlenews
-requests
+yfinance>=0.2.50
+pandas
+numpy
+transformers>=4.40
+# torch est installé à part en version CPU (voir .github/workflows/arene.yml)

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arène Trading IA · Une IA open source peut-elle battre un singe en bourse ?</title>
+  <meta name="description" content="Une IA 100 % open source parie chaque soir sur la bourse contre un singe et 4 stratégies classiques. Le marché tranche le lendemain. Classement en direct, raisonnements de l'IA et mini-jeu.">
+  <meta name="theme-color" content="#0a0b14">
+  <meta name="color-scheme" content="dark">
+  <meta name="author" content="Julien Dubuc">
+  <link rel="canonical" href="https://julien-dubuc.github.io/robot-trading-ia/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Arène Trading IA">
+  <meta property="og:url" content="https://julien-dubuc.github.io/robot-trading-ia/">
+  <meta property="og:title" content="Arène Trading IA : une IA peut-elle battre un singe en bourse ?">
+  <meta property="og:description" content="6 joueurs, dont une IA open source et un singe, parient chaque soir sur 10 actifs. Classement en direct.">
+  <meta property="og:image" content="https://julien-dubuc.github.io/robot-trading-ia/assets/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://julien-dubuc.github.io/robot-trading-ia/assets/partage.jpg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏟️</text></svg>">
+  <link rel="preload" href="data/classement.json" as="fetch" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=3">
+  <script src="assets/charts.js?v=3" defer></script>
+  <script src="assets/app.js?v=3" defer></script>
+  <script src="assets/defi.js?v=3" defer></script>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-logo" href="#">🏟️ Arène <span class="grad">Trading IA</span></a>
+  <div class="nav-links">
+    <a href="#classement">Classement</a>
+    <a href="#manche">Les paris</a>
+    <a href="#journal">Dans la tête de l'IA</a>
+    <a href="https://github.com/julien-dubuc/robot-trading-ia" target="_blank" rel="noopener">Code source</a>
+    <a href="#defi" class="nav-cta">🎮 Joue</a>
+  </div>
+</nav>
+
+<!-- ============ ACCUEIL ============ -->
+<header class="hero">
+  <div class="hero-glow"></div>
+  <div class="container hero-grid">
+    <div>
+      <div class="live-pill"><span class="dot"></span><span id="saison-label">SAISON 1 · EN DIRECT</span></div>
+      <h1>Une IA peut-elle battre <span class="grad">un singe</span> en bourse&nbsp;?</h1>
+      <p class="hero-sub">
+        Chaque soir, <strong>6 joueurs</strong> parient sur <strong>10 actifs</strong> de la bourse :
+        une IA 100 % open source, un singe qui tire au hasard, et quatre stratégies classiques.
+        Le lendemain, le marché tranche. <strong>Qui s'en sort le mieux ?</strong>
+      </p>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-v" id="stat-manches">–</div><div class="hstat-l">manches jouées</div></div>
+        <div class="hstat"><div class="hstat-v" id="stat-leader">–</div><div class="hstat-l">en tête</div></div>
+        <div class="hstat"><div class="hstat-v mono" id="stat-countdown">–</div><div class="hstat-l">avant la prochaine soirée</div></div>
+      </div>
+      <div class="hero-ctas">
+        <a href="#classement" class="btn btn-primary">Voir le classement</a>
+        <a href="#defi" class="btn btn-ghost">🎮 Joue contre eux</a>
+      </div>
+    </div>
+    <div class="podium-wrap">
+      <div class="podium" id="podium"></div>
+      <p class="podium-note" id="podium-note"></p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ COMMENT ÇA MARCHE ============ -->
+<section class="container how">
+  <div class="how-card"><div class="how-n">1</div><div class="how-i">🌙</div>
+    <h3>Le soir, on parie</h3>
+    <p>Après la clôture de Wall Street, chaque joueur choisit pour chaque actif : <b class="up">▲ hausse</b>, <b class="down">▼ baisse</b> ou <b class="flat">• rien</b>.</p></div>
+  <div class="how-card"><div class="how-n">2</div><div class="how-i">⏱️</div>
+    <h3>Le lendemain, on vérifie</h3>
+    <p>On compare au prix de clôture suivant. Bon sens : le joueur gagne la variation. Mauvais sens : il la perd.</p></div>
+  <div class="how-card"><div class="how-n">3</div><div class="how-i">🏆</div>
+    <h3>Le capital fait le classement</h3>
+    <p>Chacun démarre avec <b>10 000 € virtuels</b>. Tout est automatique, public et vérifiable : rien n'est retouché à la main.</p></div>
+</section>
+
+<!-- ============ CLASSEMENT ============ -->
+<section class="container section" id="classement">
+  <div class="section-head">
+    <h2>🏆 Le classement</h2>
+    <p class="muted" id="maj"></p>
+  </div>
+  <div class="card table-card">
+    <table class="board">
+      <thead><tr>
+        <th>#</th><th>Joueur</th><th class="r">Capital</th><th class="r">Perf.</th>
+        <th class="hide-sm">Paris gagnés</th><th class="r hide-sm" title="La plus grosse baisse depuis un sommet">Pire chute</th>
+        <th class="hide-sm">Forme</th><th class="hide-xs">Tendance</th>
+      </tr></thead>
+      <tbody id="board"></tbody>
+    </table>
+  </div>
+
+  <div class="card chart-card">
+    <div class="chart-head">
+      <h3>📈 La course</h3>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div id="course"></div>
+  </div>
+</section>
+
+<!-- ============ LA MANCHE ============ -->
+<section class="container section" id="manche">
+  <div class="section-head">
+    <h2>🎲 Les paris</h2>
+    <div class="tabs" id="manche-tabs">
+      <button data-t="ouverte" class="on">Paris de ce soir</button>
+      <button data-t="derniere">Résultats de la dernière manche</button>
+    </div>
+  </div>
+  <p class="muted manche-legende" id="manche-legende"></p>
+  <div class="card grid-card"><div class="grid-scroll" id="grille"></div></div>
+</section>
+
+<!-- ============ JOURNAL IA ============ -->
+<section class="container section" id="journal">
+  <div class="section-head">
+    <h2>🧠 Dans la tête de l'IA</h2>
+    <div class="chips" id="journal-dates"></div>
+  </div>
+  <p class="muted">Pour chaque actif : ce qu'elle a lu, les chiffres qu'elle a vus, sa décision et sa justification, mot pour mot. Puis le verdict du marché.</p>
+  <div class="journal" id="journal-cartes"></div>
+
+  <div class="duo">
+    <div class="card">
+      <h3>🤡 Le mur de la honte</h3>
+      <p class="muted small">Ses plus grosses erreurs. Plus elle était sûre d'elle, plus ça pique.</p>
+      <div id="honte"></div>
+    </div>
+    <div class="card">
+      <h3>🎯 Les coups de génie</h3>
+      <p class="muted small">Ses plus beaux paris gagnants.</p>
+      <div id="genie"></div>
+    </div>
+  </div>
+
+  <div class="card calib-card">
+    <h3>🔍 L'IA est-elle lucide ?</h3>
+    <p class="muted small">Quand l'IA se dit sûre à 80 %, a-t-elle vraiment raison 8 fois sur 10 ? Les barres montrent son vrai taux de réussite, la ligne pointillée ce qu'elle annonçait.</p>
+    <div id="calibration"></div>
+  </div>
+</section>
+
+<!-- ============ DÉFI ============ -->
+<section class="section defi-section" id="defi">
+  <div class="container">
+    <div class="section-head">
+      <h2>🎮 Défie les joueurs</h2>
+      <p class="muted" id="defi-record"></p>
+    </div>
+    <p class="muted">10 graphiques tirés au hasard dans les 2 dernières années. À toi de deviner : <b>le prix sera-t-il plus haut ou plus bas dans 5 jours ?</b> Le Suiveur, le Contrarien et le Singe jouent en même temps que toi.</p>
+    <div class="card defi-card">
+      <div class="defi-top">
+        <div class="defi-actif" id="defi-actif">Actif mystère</div>
+        <div class="defi-round" id="defi-round">Manche 1 / 10</div>
+      </div>
+      <div id="defi-chart" class="defi-chart"></div>
+      <div class="defi-actions" id="defi-actions">
+        <button class="btn btn-up" data-c="up">▲ Ça va monter</button>
+        <button class="btn btn-down" data-c="down">▼ Ça va baisser</button>
+      </div>
+      <div class="defi-score" id="defi-score"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LES JOUEURS ============ -->
+<section class="container section" id="joueurs">
+  <div class="section-head"><h2>👥 Les joueurs</h2></div>
+  <div class="players" id="players"></div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="container section" id="faq">
+  <div class="section-head"><h2>❓ Questions fréquentes</h2></div>
+  <div class="faq">
+    <details open><summary>Pourquoi ne pas simplement tester l'IA sur les années passées ?</summary>
+      <p>Parce qu'un modèle de langage a lu internet pendant son entraînement : il « connaît » déjà une partie de ce qui s'est passé. Le tester sur le passé, c'est lui donner les réponses de l'examen. La seule épreuve honnête, c'est de le faire parier sur un futur que personne ne connaît encore. C'est exactement ce que fait cette arène, un soir après l'autre.</p></details>
+    <details><summary>Quelle IA est utilisée ? Il faut une clé ?</summary>
+      <p>Aucune clé, aucun abonnement. Le « Comité IA » combine trois briques : <b>FinBERT</b>, un modèle open source spécialisé en finance, note le ton des titres de presse ; des <b>indicateurs</b> (tendance, RSI, volatilité) décrivent les prix ; puis <b>Qwen 2.5</b> (1,5 milliard de paramètres), un LLM open source, lit ces deux rapports, tranche et explique sa décision. Tout tourne gratuitement sur les serveurs de GitHub.</p></details>
+    <details><summary>Comment un pari est-il noté ?</summary>
+      <p>Le capital de chaque joueur est réparti à parts égales sur les 10 actifs. « Hausse » sur un actif qui prend +2 % rapporte +2 % sur cette part ; « baisse » sur ce même actif fait perdre 2 % ; « rien » ne rapporte ni ne coûte. Les prix utilisés sont les cours de clôture publiés par Yahoo Finance.</p></details>
+    <details><summary>À quoi sert le Paresseux ?</summary>
+      <p>C'est l'étalon. Parier sur la hausse de tout, tout le temps, ne demande aucune intelligence. Une stratégie qui ne fait pas mieux que lui sur la durée n'apporte rien.</p></details>
+    <details><summary>Et le Lecteur de presse ?</summary>
+      <p>Il utilise exactement le même score de presse que l'IA, mais sans le LLM. Si le Comité IA ne le bat pas, c'est que le « raisonnement » du LLM n'ajoute rien à un simple score.</p></details>
+    <details><summary>Tout est vérifiable ?</summary>
+      <p>Oui. Chaque soirée est enregistrée par un commit automatique dans le <a href="https://github.com/julien-dubuc/robot-trading-ia/commits/main" target="_blank" rel="noopener">dépôt GitHub</a> : les paris sont horodatés avant que le marché ne réponde, et personne ne peut les modifier après coup sans que cela se voie. Le tirage du singe dépend de la date, il est donc reproductible.</p></details>
+    <details><summary>C'est de l'argent réel ? Je peux suivre ces paris ?</summary>
+      <p>Non et non. Le capital est virtuel, aucun ordre n'est passé. C'est une expérience pédagogique, pas un conseil d'investissement. Sur quelques semaines, le hasard pèse lourd : il faut des mois de données pour conclure quoi que ce soit.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <div class="nav-logo">🏟️ Arène <span class="grad">Trading IA</span></div>
+      <p class="muted small">Expérience éducative. Rien ici n'est un conseil d'investissement. Les performances passées, réelles ou virtuelles, ne préjugent pas des performances futures.</p>
+    </div>
+    <div class="footer-links">
+      <span class="muted small">Un projet de <b>Julien DUBUC</b></span>
+      <a href="https://github.com/julien-dubuc/robot-trading-ia" target="_blank" rel="noopener">Code source</a>
+      <a href="https://www.linkedin.com/in/julien-dubuc14/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://julien-dbc.github.io/portfolio/" target="_blank" rel="noopener">Portfolio</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+</body>
+</html>
