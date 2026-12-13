@@ -47,7 +47,7 @@ Chaque soir de semaine, vers 23 h 30 (heure de Paris), GitHub Actions :
   1. télécharge les prix des 10 actifs en une requête (Yahoo Finance) et les titres de presse
   2. note la manche de la veille avec les vrais prix de clôture
   3. fait parier les 6 joueurs pour la manche suivante
-       └─ IA : FinBERT (presse) + indicateurs + Qwen 2.5 1.5B (décision), sur processeur
+       └─ IA : FinBERT (presse) + indicateurs + Qwen 2.5 3B (décision), sur processeur
   4. enregistre tout dans docs/data/*.json (commit automatique = historique public)
   5. republie le site sur GitHub Pages
 ```
@@ -103,7 +103,7 @@ Pense aussi à mettre à jour la description du dépôt (roue dentée à côté 
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt
 python -m arena --sans-ia        # test rapide, sans IA
-python -m arena                  # soirée complète (télécharge ~3,5 Go de modèles la première fois)
+python -m arena                  # soirée complète (télécharge ~7 Go de modèles la première fois)
 python -m http.server -d docs    # puis ouvrir http://localhost:8000
 ```
 
@@ -111,7 +111,7 @@ python -m http.server -d docs    # puis ouvrir http://localhost:8000
 
 - **Changer les actifs** : la liste `UNIVERS` dans `arena/config.py` (n'importe quel symbole Yahoo Finance).
 - **Ajouter un joueur** : une fonction dans `joueurs.py`, une entrée dans `JOUEURS` (`config.py`), et une ligne dans `ouvrir()` (`__main__.py`).
-- **Changer de LLM** : `MODELE_LLM` dans `config.py`, avec n'importe quel modèle « Instruct » de Hugging Face (par exemple `Qwen/Qwen2.5-3B-Instruct`, plus fin mais deux fois plus lent).
+- **Changer de LLM** : `MODELE_LLM` dans `config.py`, avec n'importe quel modèle « Instruct » de Hugging Face (par exemple `Qwen/Qwen2.5-1.5B-Instruct`, deux fois plus rapide mais nettement moins cohérent).
 
 ---
 

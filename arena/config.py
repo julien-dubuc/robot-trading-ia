@@ -84,4 +84,4 @@ JOUEURS = [
 
 # Modèles d'IA open source (aucune clé nécessaire)
 MODELE_SENTIMENT = "ProsusAI/finbert"
-MODELE_LLM = "Qwen/Qwen2.5-1.5B-Instruct"
+MODELE_LLM = "Qwen/Qwen2.5-3B-Instruct"

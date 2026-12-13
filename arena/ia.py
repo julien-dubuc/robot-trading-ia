@@ -75,7 +75,7 @@ def charger_llm() -> bool:
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
         tok = AutoTokenizer.from_pretrained(MODELE_LLM)
-        modele = AutoModelForCausalLM.from_pretrained(MODELE_LLM, dtype=torch.float32)
+        modele = AutoModelForCausalLM.from_pretrained(MODELE_LLM, dtype=torch.bfloat16)  # 6 Go au lieu de 12
         modele.eval()
         _llm = (tok, modele, torch)
         return True
@@ -84,25 +84,42 @@ def charger_llm() -> bool:
         return False
 
 
-SYSTEME = ("Tu es le patron d'un comité d'investissement. Tu réponds uniquement avec un objet "
-           "JSON valide, sans texte autour.")
+SYSTEME = ("Tu es le patron prudent d'un comité d'investissement. Tu réponds uniquement avec "
+           "un objet JSON valide, sans texte autour.")
 
-CONSIGNE = """Parie sur l'évolution de {nom} ({ticker}) d'ici la prochaine clôture.
+# Un petit modèle se perd dans les chiffres bruts : on lui donne des signaux déjà
+# interprétés en mots, et on lui interdit d'inventer d'autres chiffres.
+CONSIGNE = """Tu dois parier sur {nom} pour la séance de demain.
 
-Rapport de l'analyste presse (FinBERT, de -1 très négatif à +1 très positif) :
-- Score moyen : {score}
-- Titres positifs / négatifs / neutres : {positifs} / {negatifs} / {neutres}
-- Exemples de titres : {exemples}
+Signaux :
+1. Presse : {presse} (score {score:+.2f} sur une échelle de -1 à +1, {positifs} titres positifs et {negatifs} négatifs sur {total}).
+2. Tendance sur 5 jours : {var_5j:+.1f} %, {tendance5}.
+3. Tendance sur 20 jours : {var_20j:+.1f} %, {tendance20}.
+4. RSI : {rsi14:.0f}, l'action est {etat_rsi}.
 
-Rapport de l'analyste quantitatif :
-- Prix : {prix}
-- Variation 1 jour : {var_1j} % · 5 jours : {var_5j} % · 20 jours : {var_20j} %
-- RSI 14 jours : {rsi14} (sous 30 = survendu, au-dessus de 70 = suracheté)
-- Écart à la moyenne 20 jours : {ecart_sma20} %
-- Volatilité annualisée : {volatilite} %
+Méthode :
+1. Compte les signaux qui annoncent une hausse et ceux qui annoncent une baisse.
+2. Décide : VENDRE si les signaux de baisse dominent, ACHETER si ceux de hausse dominent, ATTENDRE s'ils s'équilibrent.
+3. Conviction de 50 (pile ou face) à 90 (presque certain), selon l'accord entre les signaux. À un jour, la bourse est très aléatoire : reste modeste.
+4. La raison tient en UNE phrase en français et n'utilise que les chiffres ci-dessus.
 
-Réponds avec ce JSON :
-{{"decision": "ACHETER" ou "VENDRE" ou "ATTENDRE", "conviction": entier de 0 à 100, "raison": "deux phrases courtes en français qui citent les chiffres décisifs"}}"""
+Réponds avec ce JSON, dans cet ordre :
+{{"signaux_hausse": entier, "signaux_baisse": entier, "decision": "VENDRE" ou "ATTENDRE" ou "ACHETER", "conviction": entier, "raison": "une phrase"}}"""
+
+
+def _mots(ind: dict, senti: dict) -> dict:
+    s, r = senti["score"], ind["rsi14"]
+    def tendance(v):
+        return "nette hausse" if v > 3 else "légère hausse" if v > 0.5 else \
+               "nette baisse" if v < -3 else "légère baisse" if v < -0.5 else "stable"
+    return {
+        "presse": "plutôt positive" if s > 0.15 else "plutôt négative" if s < -0.15 else "neutre",
+        "total": len(senti["titres"]),
+        "tendance5": tendance(ind["var_5j"]),
+        "tendance20": tendance(ind["var_20j"]),
+        "etat_rsi": "survendue (souvent suivi d'un rebond)" if r < 30 else
+                    "surachetée (souvent suivi d'une baisse)" if r > 70 else "dans une zone neutre",
+    }
 
 
 def _generer(prompt: str) -> str:
@@ -111,7 +128,7 @@ def _generer(prompt: str) -> str:
     texte = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     entree = tok(texte, return_tensors="pt")
     with torch.inference_mode():
-        sortie = modele.generate(**entree, max_new_tokens=160, do_sample=False,
+        sortie = modele.generate(**entree, max_new_tokens=130, do_sample=False,
                                  pad_token_id=tok.eos_token_id)
     return tok.decode(sortie[0][entree["input_ids"].shape[1]:], skip_special_tokens=True)
 
@@ -127,9 +144,8 @@ def _lire_json(texte: str) -> dict:
 def decision_patron(nom: str, ticker: str, ind: dict, senti: dict) -> dict | None:
     if _llm is None:
         return None
-    exemples = "; ".join(t["titre"] for t in senti["titres"][:4]) or "aucun titre récent"
-    prompt = CONSIGNE.format(nom=nom, ticker=ticker, exemples=exemples, **ind,
-                             **{k: senti[k] for k in ("score", "positifs", "negatifs", "neutres")})
+    prompt = CONSIGNE.format(nom=nom, **ind, **_mots(ind, senti),
+                             **{k: senti[k] for k in ("score", "positifs", "negatifs")})
     for essai in range(2):  # un nouvel essai si la réponse est mal formée
         try:
             texte = _generer(prompt if essai == 0 else prompt + "\n\nUniquement le JSON, rien d'autre.")
@@ -138,7 +154,8 @@ def decision_patron(nom: str, ticker: str, ind: dict, senti: dict) -> dict | Non
             if decision not in ("ACHETER", "VENDRE", "ATTENDRE"):
                 raise ValueError(f"décision inconnue : {decision!r}")
             conviction = max(0, min(100, int(float(rep.get("conviction", 50)))))
-            raison = str(rep.get("raison", "")).strip()[:400]
+            # Une seule phrase propre, sans puces ni retours à la ligne
+            raison = (str(rep.get("raison", "")).strip().splitlines() or [""])[0].lstrip("-• ").strip()[:300]
             return {"decision": decision, "conviction": conviction, "raison": raison}
         except Exception as e:
             print(f"   ⚠️  Réponse LLM inutilisable ({ticker}) : {e}")

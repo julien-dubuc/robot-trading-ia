@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from datetime import datetime, timezone
 
 from . import classement, donnees, ia, joueurs
@@ -21,6 +22,7 @@ from .config import DATA_DIR, UNIVERS
 FICHIER_MANCHES = DATA_DIR / "manches.json"
 FICHIER_CLASSEMENT = DATA_DIR / "classement.json"
 FICHIER_DEFI = DATA_DIR / "defi.json"
+BUDGET_LLM_S = 30 * 60  # 30 minutes maximum de réflexion pour l'IA
 
 
 def charger() -> dict:
@@ -74,11 +76,17 @@ def ouvrir(etat: dict, historiques: dict, aujourd_hui: str, avec_ia: bool) -> di
               "actifs": {}, "paris": {j: {} for j in
                                       ["ia", "presse", "suiveur", "contrarien", "singe", "paresseux"]},
               "resultats": None, "date_resultat": None}
+    debut = time.monotonic()
     for a in UNIVERS:
         t = a["ticker"]
         closes = historiques.get(t)
         if closes is None or len(closes) < 30:
             continue
+        # Sécurité : si le LLM est trop lent ce soir, l'IA passe son tour sur les actifs
+        # restants, pour que la soirée se termine et soit enregistrée quoi qu'il arrive.
+        if llm_ok and time.monotonic() - debut > BUDGET_LLM_S:
+            print("⏱️  Budget de temps du LLM dépassé : l'IA s'arrête là pour ce soir.")
+            llm_ok = False
         ind = donnees.indicateurs(closes)
         senti = ia.sentiment(donnees.actualites(t, a["nom"])) if avec_ia else None
         manche["actifs"][t] = {"prix": round(float(closes.iloc[-1]), 4),
