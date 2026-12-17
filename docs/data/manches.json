@@ -720,7 +720,7 @@
   {
    "id": 2,
    "date": "2026-12-15",
-   "statut": "ouverte",
+   "statut": "terminee",
    "actifs": {
     "AAPL": {
      "prix": 332.67,
@@ -1375,9 +1375,749 @@
      }
     }
    },
+   "resultats": {
+    "AAPL": {
+     "prix": 326.57,
+     "date_prix": "2026-12-16",
+     "var": -1.834
+    },
+    "MSFT": {
+     "prix": 422.29,
+     "date_prix": "2026-12-16",
+     "var": -1.378
+    },
+    "NVDA": {
+     "prix": 123.28,
+     "date_prix": "2026-12-16",
+     "var": -0.275
+    },
+    "TSLA": {
+     "prix": 363.56,
+     "date_prix": "2026-12-16",
+     "var": 0.273
+    },
+    "AMZN": {
+     "prix": 250.29,
+     "date_prix": "2026-12-16",
+     "var": -1.181
+    },
+    "GOOGL": {
+     "prix": 266.0,
+     "date_prix": "2026-12-16",
+     "var": -0.221
+    },
+    "META": {
+     "prix": 677.91,
+     "date_prix": "2026-12-16",
+     "var": 2.848
+    },
+    "MC.PA": {
+     "prix": 370.4,
+     "date_prix": "2026-12-15",
+     "var": -2.667
+    },
+    "AIR.PA": {
+     "prix": 200.1,
+     "date_prix": "2026-12-15",
+     "var": -0.2
+    },
+    "BTC-USD": {
+     "prix": 44234.3945,
+     "date_prix": "2026-12-15",
+     "var": -3.2
+    }
+   },
+   "date_resultat": "2026-12-17"
+  },
+  {
+   "id": 3,
+   "date": "2026-12-17",
+   "statut": "ouverte",
+   "actifs": {
+    "AAPL": {
+     "prix": 326.57,
+     "date_prix": "2026-12-16",
+     "indicateurs": {
+      "prix": 326.57,
+      "var_1j": -0.34,
+      "var_5j": -7.3,
+      "var_20j": -7.2,
+      "rsi14": 32.4,
+      "ecart_sma20": -5.79,
+      "volatilite": 20.2
+     },
+     "sentiment": {
+      "score": -0.241,
+      "positifs": 2,
+      "negatifs": 4,
+      "neutres": 0,
+      "titres": [
+       {
+        "titre": "This might be your last chance to buy a Vision Pro — one of Apple's biggest flops",
+        "note": -0.46
+       },
+       {
+        "titre": "Micron stock surges on expanded deal with Apple ahead of highly anticipated earnings",
+        "note": 0.6
+       },
+       {
+        "titre": "3 reasons Apple's $8.5 billion Micron deal is great news for Apple stock",
+        "note": 0.91
+       },
+       {
+        "titre": "Apple's lead over No. 2 Alphabet hits a record $1.7 trillion as AI giants stumble",
+        "note": -0.6
+       },
+       {
+        "titre": "Apple, Not Nvidia, Could Trigger Nasdaq 100's 6% Drop Before Christmas, Strategist Warns: 'Eventually the Market Comes for Everyone'",
+        "note": -0.95
+       },
+       {
+        "titre": "iPhone 18 shoppers have a Jan. 8 problem with Apple",
+        "note": -0.95
+       }
+      ]
+     }
+    },
+    "MSFT": {
+     "prix": 422.29,
+     "date_prix": "2026-12-16",
+     "indicateurs": {
+      "prix": 422.29,
+      "var_1j": 0.0,
+      "var_5j": -7.77,
+      "var_20j": -16.42,
+      "rsi14": 27.8,
+      "ecart_sma20": -9.82,
+      "volatilite": 33.1
+     },
+     "sentiment": {
+      "score": -0.224,
+      "positifs": 0,
+      "negatifs": 2,
+      "neutres": 3,
+      "titres": [
+       {
+        "titre": "Amazon, Microsoft Join Google, Meta In Trump’s AI Safety Pact: What It Means For Big Tech",
+        "note": 0.1
+       },
+       {
+        "titre": "‘I have Agreed to Allow’: Amazon, Microsoft Get Trump’s Nod to Sign ‘Historic’ White House Super Intelligence Accord",
+        "note": 0.22
+       },
+       {
+        "titre": "Microsoft Was the One Stock Retirees Never Worried About. It Just Fell 23% in Six Weeks",
+        "note": -0.94
+       },
+       {
+        "titre": "Microsoft’s Satya Nadella Just Poked a Hole in Wall Street’s Trillion-Dollar AI Spending Spree",
+        "note": -0.76
+       },
+       {
+        "titre": "S&P Tech Is “Supposed to Grow 44%” in Earnings Next Year, per CNBC’s Closing Bell. Can Nvidia, Microsoft Deliver?",
+        "note": 0.27
+       }
+      ]
+     }
+    },
+    "NVDA": {
+     "prix": 123.28,
+     "date_prix": "2026-12-16",
+     "indicateurs": {
+      "prix": 123.28,
+      "var_1j": 3.41,
+      "var_5j": -7.18,
+      "var_20j": -20.57,
+      "rsi14": 33.0,
+      "ecart_sma20": -12.06,
+      "volatilite": 137.6
+     },
+     "sentiment": {
+      "score": -0.362,
+      "positifs": 1,
+      "negatifs": 4,
+      "neutres": 2,
+      "titres": [
+       {
+        "titre": "History favors Nvidia bulls: The stock's past 50% drops all ended in recovery",
+        "note": -0.61
+       },
+       {
+        "titre": "What's being misread about Nvidia's chip financing as GPU prices rise",
+        "note": -0.03
+       },
+       {
+        "titre": "Nvidia's board faces growing scrutiny over the decision to reinstate Jensen Huang",
+        "note": -0.89
+       },
+       {
+        "titre": "Volatility and stagflation ahead for markets, Nvidia pares back all gains from Huang's return",
+        "note": 0.65
+       },
+       {
+        "titre": "Nvidia stock is down 42%: Can it stage a comeback?",
+        "note": -0.95
+       },
+       {
+        "titre": "New York attorney general investigating Nvidia over affairs, Megaspeed relationship",
+        "note": -0.8
+       },
+       {
+        "titre": "Anthropic in talks to buy $17 billion in Nvidia chips",
+        "note": 0.09
+       }
+      ]
+     }
+    },
+    "TSLA": {
+     "prix": 363.56,
+     "date_prix": "2026-12-16",
+     "indicateurs": {
+      "prix": 363.56,
+      "var_1j": -0.72,
+      "var_5j": 4.17,
+      "var_20j": -4.35,
+      "rsi14": 44.5,
+      "ecart_sma20": -4.62,
+      "volatilite": 72.6
+     },
+     "sentiment": {
+      "score": 0.163,
+      "positifs": 1,
+      "negatifs": 1,
+      "neutres": 1,
+      "titres": [
+       {
+        "titre": "Jim Cramer Is ‘Delighted’ for SpaceX Holders That the Tesla Deal Died",
+        "note": 0.42
+       },
+       {
+        "titre": "Tesla kicks off regulatory push to bring robotaxi service to California",
+        "note": 0.58
+       },
+       {
+        "titre": "Musk Admits “Traffic Will Get Much Worse With Autonomous Vehicles.” Tesla’s Robotaxi Collects on Every Extra Mile",
+        "note": -0.51
+       }
+      ]
+     }
+    },
+    "AMZN": {
+     "prix": 250.29,
+     "date_prix": "2026-12-16",
+     "indicateurs": {
+      "prix": 250.29,
+      "var_1j": -0.23,
+      "var_5j": -2.82,
+      "var_20j": -2.95,
+      "rsi14": 45.1,
+      "ecart_sma20": -1.93,
+      "volatilite": 38.1
+     },
+     "sentiment": {
+      "score": -0.05,
+      "positifs": 0,
+      "negatifs": 1,
+      "neutres": 6,
+      "titres": [
+       {
+        "titre": "NYC Delivery Protection Act poised to license, regulate Amazon delivery drivers",
+        "note": 0.01
+       },
+       {
+        "titre": "Beyond GPUs: Amazon's multibillion-dollar bet on laser chips",
+        "note": 0.37
+       },
+       {
+        "titre": "Amazon, Microsoft Join Google, Meta In Trump’s AI Safety Pact: What It Means For Big Tech",
+        "note": 0.1
+       },
+       {
+        "titre": "‘I have Agreed to Allow’: Amazon, Microsoft Get Trump’s Nod to Sign ‘Historic’ White House Super Intelligence Accord",
+        "note": 0.22
+       },
+       {
+        "titre": "How Mamdani’s Amazon Delivery Bill Could Reverberate Across America",
+        "note": 0.06
+       },
+       {
+        "titre": "NYC lawmakers blindsided by Amazon ultimatum on controversial delivery bill: source",
+        "note": -0.83
+       },
+       {
+        "titre": "Amazon showdown in NYC: online retailer sticks to exit threat",
+        "note": -0.28
+       }
+      ]
+     }
+    },
+    "GOOGL": {
+     "prix": 266.0,
+     "date_prix": "2026-12-16",
+     "indicateurs": {
+      "prix": 266.0,
+      "var_1j": 1.31,
+      "var_5j": -5.85,
+      "var_20j": -4.99,
+      "rsi14": 37.2,
+      "ecart_sma20": -4.69,
+      "volatilite": 45.6
+     },
+     "sentiment": {
+      "score": -0.014,
+      "positifs": 0,
+      "negatifs": 0,
+      "neutres": 4,
+      "titres": [
+       {
+        "titre": "Amazon, Microsoft Join Google, Meta In Trump’s AI Safety Pact: What It Means For Big Tech",
+        "note": 0.1
+       },
+       {
+        "titre": "How Investors May Respond To Google (GOOGL) FTC Privacy Settlement",
+        "note": -0.01
+       },
+       {
+        "titre": "Google Locks In 519K SF In San Francisco Financial District Office Complex",
+        "note": 0.03
+       },
+       {
+        "titre": "Google’s latest service shutdown says a lot about where it’s headed",
+        "note": -0.17
+       }
+      ]
+     }
+    },
+    "META": {
+     "prix": 677.91,
+     "date_prix": "2026-12-16",
+     "indicateurs": {
+      "prix": 677.91,
+      "var_1j": 3.07,
+      "var_5j": 4.19,
+      "var_20j": 9.62,
+      "rsi14": 58.6,
+      "ecart_sma20": 7.04,
+      "volatilite": 51.7
+     },
+     "sentiment": {
+      "score": 0.353,
+      "positifs": 2,
+      "negatifs": 0,
+      "neutres": 3,
+      "titres": [
+       {
+        "titre": "Amazon, Microsoft Join Google, Meta In Trump’s AI Safety Pact: What It Means For Big Tech",
+        "note": 0.1
+       },
+       {
+        "titre": "S&P 500, Nasdaq Futures Gain Amid Uptick In Chipmaker Stocks — META, ANT, NVDA, AVGO In Focus",
+        "note": 0.77
+       },
+       {
+        "titre": "Meta Reportedly Plans To Set Monthly AI Limits To Curb Compute Costs",
+        "note": -0.03
+       },
+       {
+        "titre": "Cathie Wood Just Sold $8 Million of Meta. I’d Hold, but Its Spending Plan Is the Risk",
+        "note": 0.02
+       },
+       {
+        "titre": "Meta Met Its 2026 Data Center Capacity Target Early and Is Already Building for 2027. That’s Great News for Nvidia",
+        "note": 0.91
+       }
+      ]
+     }
+    },
+    "MC.PA": {
+     "prix": 370.4,
+     "date_prix": "2026-12-15",
+     "indicateurs": {
+      "prix": 370.4,
+      "var_1j": -2.67,
+      "var_5j": -6.24,
+      "var_20j": -4.42,
+      "rsi14": 34.6,
+      "ecart_sma20": -4.9,
+      "volatilite": 24.6
+     },
+     "sentiment": {
+      "score": 0.38,
+      "positifs": 1,
+      "negatifs": 0,
+      "neutres": 2,
+      "titres": [
+       {
+        "titre": "L’Oréal takes 10% stake in Giorgio Armani Group as part of succession plan",
+        "note": 0.02
+       },
+       {
+        "titre": "Zara overtakes Louis Vuitton owner as Europe’s most valuable retailer",
+        "note": 0.79
+       },
+       {
+        "titre": "Italy’s Armani nears deal to sell initial 15% stake – report",
+        "note": 0.33
+       }
+      ]
+     }
+    },
+    "AIR.PA": {
+     "prix": 200.1,
+     "date_prix": "2026-12-15",
+     "indicateurs": {
+      "prix": 200.1,
+      "var_1j": -0.2,
+      "var_5j": 1.69,
+      "var_20j": -0.5,
+      "rsi14": 52.1,
+      "ecart_sma20": 1.41,
+      "volatilite": 35.4
+     },
+     "sentiment": {
+      "score": -0.039,
+      "positifs": 1,
+      "negatifs": 1,
+      "neutres": 1,
+      "titres": [
+       {
+        "titre": "Airbus Stock Leads A Search For Developed Market Exporters In A Stronger Dollar",
+        "note": 0.86
+       },
+       {
+        "titre": "Boeing’s Key Customer Is Eyeing Airbus—and Its Stock Is Dropping",
+        "note": -0.79
+       },
+       {
+        "titre": "How to Play Boeing Stock as 777X Engine Woes Drag On",
+        "note": -0.18
+       }
+      ]
+     }
+    },
+    "BTC-USD": {
+     "prix": 44234.3945,
+     "date_prix": "2026-12-15",
+     "indicateurs": {
+      "prix": 44234.39,
+      "var_1j": -3.2,
+      "var_5j": -5.64,
+      "var_20j": -26.74,
+      "rsi14": 27.6,
+      "ecart_sma20": -14.05,
+      "volatilite": 80.1
+     },
+     "sentiment": {
+      "score": -0.158,
+      "positifs": 1,
+      "negatifs": 1,
+      "neutres": 3,
+      "titres": [
+       {
+        "titre": "Bitcoin's pain gauge revisits an old extreme",
+        "note": -0.04
+       },
+       {
+        "titre": "Bitcoin hovers above $42,000 as Fed rate hikes and AI jitters hit crypto",
+        "note": 0.23
+       },
+       {
+        "titre": "A Bitcoin Wallet From 2011 Just Moved 1,000 BTC. How Much Has Its Value Changed?",
+        "note": -0.02
+       },
+       {
+        "titre": "Michael Saylor Calls Bitcoin a Bargain. Is BTC A Buy Right Now?",
+        "note": -0.03
+       },
+       {
+        "titre": "Peter Schiff warns Bitcoin could crash to $25,000",
+        "note": -0.93
+       }
+      ]
+     }
+    }
+   },
+   "paris": {
+    "ia": {
+     "AAPL": {
+      "d": "VENDRE",
+      "c": 40,
+      "r": "RSI en zone neutre et tendances baissières sur court et moyen terme"
+     },
+     "MSFT": {
+      "d": "VENDRE",
+      "c": 30,
+      "r": "RSI à 28 indique une action survendue, tendances négatives sur court et moyen terme"
+     },
+     "NVDA": {
+      "d": "VENDRE",
+      "c": 40,
+      "r": "RSI en zone neutre et tendances baissières sur court et moyen terme"
+     },
+     "TSLA": {
+      "d": "VENDRE",
+      "c": 45,
+      "r": "RSI en zone neutre et tendances sur 5 et 20 jours divergentes"
+     },
+     "AMZN": {
+      "d": "VENDRE",
+      "c": 45,
+      "r": "RSI neutre et tendances baissières dominantes"
+     },
+     "GOOGL": {
+      "d": "VENDRE",
+      "c": 45,
+      "r": "RSI en zone neutre et tendances baissières sur court et moyen terme"
+     },
+     "META": {
+      "d": "ATTENDRE",
+      "c": 50,
+      "r": "RSI neutre et tendances haussières dominantes"
+     },
+     "MC.PA": {
+      "d": "VENDRE",
+      "c": 40,
+      "r": "RSI en zone neutre et tendances baissières sur court et moyen terme"
+     },
+     "AIR.PA": {
+      "d": "ATTENDRE",
+      "c": 45,
+      "r": "RSI neutre et tendances contradictoires"
+     },
+     "BTC-USD": {
+      "d": "VENDRE",
+      "c": 45,
+      "r": "RSI survendu (-28) et tendances baissières sur court et moyen terme (score -0.16)"
+     }
+    },
+    "presse": {
+     "AAPL": {
+      "d": "VENDRE"
+     },
+     "MSFT": {
+      "d": "VENDRE"
+     },
+     "NVDA": {
+      "d": "VENDRE"
+     },
+     "TSLA": {
+      "d": "ACHETER"
+     },
+     "AMZN": {
+      "d": "ATTENDRE"
+     },
+     "GOOGL": {
+      "d": "ATTENDRE"
+     },
+     "META": {
+      "d": "ACHETER"
+     },
+     "MC.PA": {
+      "d": "ACHETER"
+     },
+     "AIR.PA": {
+      "d": "ATTENDRE"
+     },
+     "BTC-USD": {
+      "d": "VENDRE"
+     }
+    },
+    "suiveur": {
+     "AAPL": {
+      "d": "VENDRE"
+     },
+     "MSFT": {
+      "d": "VENDRE"
+     },
+     "NVDA": {
+      "d": "VENDRE"
+     },
+     "TSLA": {
+      "d": "ACHETER"
+     },
+     "AMZN": {
+      "d": "VENDRE"
+     },
+     "GOOGL": {
+      "d": "VENDRE"
+     },
+     "META": {
+      "d": "ACHETER"
+     },
+     "MC.PA": {
+      "d": "VENDRE"
+     },
+     "AIR.PA": {
+      "d": "ACHETER"
+     },
+     "BTC-USD": {
+      "d": "VENDRE"
+     }
+    },
+    "contrarien": {
+     "AAPL": {
+      "d": "ACHETER"
+     },
+     "MSFT": {
+      "d": "ACHETER"
+     },
+     "NVDA": {
+      "d": "ACHETER"
+     },
+     "TSLA": {
+      "d": "ATTENDRE"
+     },
+     "AMZN": {
+      "d": "ATTENDRE"
+     },
+     "GOOGL": {
+      "d": "ATTENDRE"
+     },
+     "META": {
+      "d": "ATTENDRE"
+     },
+     "MC.PA": {
+      "d": "ACHETER"
+     },
+     "AIR.PA": {
+      "d": "ATTENDRE"
+     },
+     "BTC-USD": {
+      "d": "ACHETER"
+     }
+    },
+    "singe": {
+     "AAPL": {
+      "d": "ATTENDRE"
+     },
+     "MSFT": {
+      "d": "ACHETER"
+     },
+     "NVDA": {
+      "d": "ACHETER"
+     },
+     "TSLA": {
+      "d": "ACHETER"
+     },
+     "AMZN": {
+      "d": "ATTENDRE"
+     },
+     "GOOGL": {
+      "d": "ACHETER"
+     },
+     "META": {
+      "d": "ATTENDRE"
+     },
+     "MC.PA": {
+      "d": "ACHETER"
+     },
+     "AIR.PA": {
+      "d": "VENDRE"
+     },
+     "BTC-USD": {
+      "d": "ACHETER"
+     }
+    },
+    "paresseux": {
+     "AAPL": {
+      "d": "ACHETER"
+     },
+     "MSFT": {
+      "d": "ACHETER"
+     },
+     "NVDA": {
+      "d": "ACHETER"
+     },
+     "TSLA": {
+      "d": "ACHETER"
+     },
+     "AMZN": {
+      "d": "ACHETER"
+     },
+     "GOOGL": {
+      "d": "ACHETER"
+     },
+     "META": {
+      "d": "ACHETER"
+     },
+     "MC.PA": {
+      "d": "ACHETER"
+     },
+     "AIR.PA": {
+      "d": "ACHETER"
+     },
+     "BTC-USD": {
+      "d": "ACHETER"
+     }
+    },
+    "astrologue": {
+     "AAPL": {
+      "d": "ACHETER"
+     },
+     "MSFT": {
+      "d": "ACHETER"
+     },
+     "NVDA": {
+      "d": "ACHETER"
+     },
+     "TSLA": {
+      "d": "ACHETER"
+     },
+     "AMZN": {
+      "d": "ACHETER"
+     },
+     "GOOGL": {
+      "d": "ACHETER"
+     },
+     "META": {
+      "d": "ACHETER"
+     },
+     "MC.PA": {
+      "d": "ACHETER"
+     },
+     "AIR.PA": {
+      "d": "ACHETER"
+     },
+     "BTC-USD": {
+      "d": "ACHETER"
+     }
+    },
+    "mouton": {
+     "AAPL": {
+      "d": "ATTENDRE"
+     },
+     "MSFT": {
+      "d": "ACHETER"
+     },
+     "NVDA": {
+      "d": "ACHETER"
+     },
+     "TSLA": {
+      "d": "ACHETER"
+     },
+     "AMZN": {
+      "d": "ATTENDRE"
+     },
+     "GOOGL": {
+      "d": "ACHETER"
+     },
+     "META": {
+      "d": "ACHETER"
+     },
+     "MC.PA": {
+      "d": "ACHETER"
+     },
+     "AIR.PA": {
+      "d": "ATTENDRE"
+     },
+     "BTC-USD": {
+      "d": "ACHETER"
+     }
+    }
+   },
    "resultats": null,
    "date_resultat": null
   }
  ],
- "mis_a_jour": "2026-12-16T09:56+00:00"
+ "mis_a_jour": "2026-12-17T02:57+00:00"
 }
