@@ -1432,7 +1432,7 @@
   {
    "id": 3,
    "date": "2026-12-17",
-   "statut": "ouverte",
+   "statut": "terminee",
    "actifs": {
     "AAPL": {
      "prix": 326.57,
@@ -2115,9 +2115,733 @@
      }
     }
    },
+   "resultats": {
+    "AAPL": {
+     "prix": 328.73,
+     "date_prix": "2026-12-17",
+     "var": 0.661
+    },
+    "MSFT": {
+     "prix": 439.2,
+     "date_prix": "2026-12-17",
+     "var": 4.004
+    },
+    "NVDA": {
+     "prix": 137.77,
+     "date_prix": "2026-12-17",
+     "var": 11.754
+    },
+    "TSLA": {
+     "prix": 376.03,
+     "date_prix": "2026-12-17",
+     "var": 3.43
+    },
+    "AMZN": {
+     "prix": 259.43,
+     "date_prix": "2026-12-17",
+     "var": 3.652
+    },
+    "GOOGL": {
+     "prix": 279.92,
+     "date_prix": "2026-12-17",
+     "var": 5.233
+    },
+    "META": {
+     "prix": 703.8,
+     "date_prix": "2026-12-17",
+     "var": 3.819
+    },
+    "MC.PA": {
+     "prix": 362.95,
+     "date_prix": "2026-12-17",
+     "var": -2.011
+    },
+    "AIR.PA": {
+     "prix": 196.82,
+     "date_prix": "2026-12-17",
+     "var": -1.639
+    },
+    "BTC-USD": {
+     "prix": 44772.5352,
+     "date_prix": "2026-12-17",
+     "var": 1.217
+    }
+   },
+   "date_resultat": "2026-12-19"
+  },
+  {
+   "id": 4,
+   "date": "2026-12-19",
+   "statut": "ouverte",
+   "actifs": {
+    "AAPL": {
+     "prix": 328.73,
+     "date_prix": "2026-12-17",
+     "indicateurs": {
+      "prix": 328.73,
+      "var_1j": 0.66,
+      "var_5j": -3.72,
+      "var_20j": -6.73,
+      "rsi14": 35.2,
+      "ecart_sma20": -4.85,
+      "volatilite": 20.4
+     },
+     "sentiment": {
+      "score": 0.406,
+      "positifs": 2,
+      "negatifs": 0,
+      "neutres": 3,
+      "titres": [
+       {
+        "titre": "Tim Cook Calls It ‘A Proud Milestone’ as Apple Starts Assembling Mac Minis in Houston Under Its $600 Billion U.S. Commitment",
+        "note": 0.82
+       },
+       {
+        "titre": "Apple's Newest iPhone Could Kick Off a Big Upgrade Cycle. Is the Stock a Buy Before 2027?",
+        "note": 0.09
+       },
+       {
+        "titre": "Apple and 4 More Stocks Get Analyst Attention",
+        "note": 0.24
+       },
+       {
+        "titre": "Stock Market Today, Dec. 18: Apple Rises on Micron Memory Chip Supply Agreement",
+        "note": 0.87
+       },
+       {
+        "titre": "If Apple and Nvidia Traded at the Same P/E Valuation, This Is How Much Nvidia's Stock Would Be Worth",
+        "note": 0.02
+       }
+      ]
+     }
+    },
+    "MSFT": {
+     "prix": 439.2,
+     "date_prix": "2026-12-17",
+     "indicateurs": {
+      "prix": 439.2,
+      "var_1j": 4.0,
+      "var_5j": -0.54,
+      "var_20j": -13.43,
+      "rsi14": 37.2,
+      "ecart_sma20": -5.52,
+      "volatilite": 37.2
+     },
+     "sentiment": {
+      "score": 0.566,
+      "positifs": 2,
+      "negatifs": 0,
+      "neutres": 1,
+      "titres": [
+       {
+        "titre": "US Stock Indices End Week Higher Amid Rebound In AI Trade— ANT, BB, MSFT, NKE In Focus",
+        "note": 0.89
+       },
+       {
+        "titre": "Microsoft Stock Named Top Large-Cap Pick For 2027",
+        "note": 0.64
+       },
+       {
+        "titre": "“Where Is the Money?” Meta and Microsoft Need More Cash to Fund the AI Buildout",
+        "note": 0.16
+       }
+      ]
+     }
+    },
+    "NVDA": {
+     "prix": 137.77,
+     "date_prix": "2026-12-17",
+     "indicateurs": {
+      "prix": 137.77,
+      "var_1j": 11.75,
+      "var_5j": 9.72,
+      "var_20j": -8.59,
+      "rsi14": 43.9,
+      "ecart_sma20": -1.26,
+      "volatilite": 144.3
+     },
+     "sentiment": {
+      "score": -0.233,
+      "positifs": 1,
+      "negatifs": 2,
+      "neutres": 3,
+      "titres": [
+       {
+        "titre": "Letter raises questions about when Nvidia board decided to bring back Jensen Huang as CEO",
+        "note": -0.08
+       },
+       {
+        "titre": "Nvidia board talked to administration on Huang return day after removal: NYT",
+        "note": -0.09
+       },
+       {
+        "titre": "Nvidia reportedly upping chip compliance controls amid smuggling scandal",
+        "note": -0.42
+       },
+       {
+        "titre": "Micron's disappointing guidance drags down Nvidia, Sandisk, and other chip stocks",
+        "note": -0.96
+       },
+       {
+        "titre": "If You Had Invested $10,000 in Nvidia Stock 20 Years Ago, Here's How Much You'd Have Today",
+        "note": 0.03
+       },
+       {
+        "titre": "Nvidia Stock’s Recovery Is an Uphill Battle",
+        "note": 0.13
+       }
+      ]
+     }
+    },
+    "TSLA": {
+     "prix": 376.03,
+     "date_prix": "2026-12-17",
+     "indicateurs": {
+      "prix": 376.03,
+      "var_1j": 3.43,
+      "var_5j": 8.09,
+      "var_20j": -2.0,
+      "rsi14": 49.4,
+      "ecart_sma20": -1.25,
+      "volatilite": 73.6
+     },
+     "sentiment": {
+      "score": 0.016,
+      "positifs": 1,
+      "negatifs": 2,
+      "neutres": 5,
+      "titres": [
+       {
+        "titre": "TSLA Recovers Bulk Of Losses From SpaceX Merger Talk Collapse This Week: Seaport Still Sees Near 23% Upside",
+        "note": -0.27
+       },
+       {
+        "titre": "Micron, Sandisk, Nvidia, CrowdStrike, Tesla, and More Stocks That Explain Today’s Market",
+        "note": 0.0
+       },
+       {
+        "titre": "Dow Jones Futures: Stock Market Keeps Running; CrowdStrike, Tesla, SpaceX Among 17 Buys",
+        "note": 0.17
+       },
+       {
+        "titre": "Tesla Cybercab Crash Is a Trillion-Dollar Issue",
+        "note": -0.17
+       },
+       {
+        "titre": "Tesla Rises 3% as Seaport Lifts Target to $483, Sees “Legitimate Multitrillion-Dollar Opportunity”",
+        "note": 0.91
+       },
+       {
+        "titre": "Musk Calls China “the Biggest and Toughest Market in the World.” Is Tesla’s Model Y Really No. 1?",
+        "note": -0.0
+       },
+       {
+        "titre": "Rivian’s Self-Driving Could Be “Only Six Months Behind” Tesla Next Year. Tesla’s FSD Lead Is Shrinking",
+        "note": 0.16
+       },
+       {
+        "titre": "Does Tesla (TSLA) Face A Bigger Robotaxi Setback After The Texas Crash?",
+        "note": -0.67
+       }
+      ]
+     }
+    },
+    "AMZN": {
+     "prix": 259.43,
+     "date_prix": "2026-12-17",
+     "indicateurs": {
+      "prix": 259.43,
+      "var_1j": 3.65,
+      "var_5j": 3.82,
+      "var_20j": -3.1,
+      "rsi14": 53.3,
+      "ecart_sma20": 1.82,
+      "volatilite": 37.9
+     },
+     "sentiment": {
+      "score": 0.14,
+      "positifs": 1,
+      "negatifs": 0,
+      "neutres": 2,
+      "titres": [
+       {
+        "titre": "Will NYC's new delivery rules drive up Amazon prices?",
+        "note": 0.2
+       },
+       {
+        "titre": "NYC passes Mamdani-backed bill that Amazon said will make it move delivery operations out of the city",
+        "note": 0.65
+       },
+       {
+        "titre": "Is the stock market rally a trap for investors? Is the Nike turnaround an illusion?",
+        "note": -0.44
+       }
+      ]
+     }
+    },
+    "GOOGL": {
+     "prix": 279.92,
+     "date_prix": "2026-12-17",
+     "indicateurs": {
+      "prix": 279.92,
+      "var_1j": 5.23,
+      "var_5j": 2.92,
+      "var_20j": -0.82,
+      "rsi14": 47.8,
+      "ecart_sma20": 0.34,
+      "volatilite": 49.5
+     },
+     "sentiment": {
+      "score": -0.13,
+      "positifs": 0,
+      "negatifs": 0,
+      "neutres": 3,
+      "titres": [
+       {
+        "titre": "Where Will Constellation Energy Stock Be in 5 Years? These 3 Nuclear Deals Hold the Answer.",
+        "note": 0.02
+       },
+       {
+        "titre": "Hedge Funds’ 5 Favorite Stocks Right Now",
+        "note": -0.0
+       },
+       {
+        "titre": "Berkshire Is Losing on Its Lennar Investment. What It Might Do Next.",
+        "note": -0.4
+       }
+      ]
+     }
+    },
+    "META": {
+     "prix": 703.8,
+     "date_prix": "2026-12-17",
+     "indicateurs": {
+      "prix": 703.8,
+      "var_1j": 3.82,
+      "var_5j": 8.47,
+      "var_20j": 14.27,
+      "rsi14": 63.5,
+      "ecart_sma20": 10.36,
+      "volatilite": 52.9
+     },
+     "sentiment": {
+      "score": 0.091,
+      "positifs": 0,
+      "negatifs": 0,
+      "neutres": 3,
+      "titres": [
+       {
+        "titre": "Meta's AI ambitions circle back to advertising",
+        "note": 0.03
+       },
+       {
+        "titre": "“Where Is the Money?” Meta and Microsoft Need More Cash to Fund the AI Buildout",
+        "note": 0.16
+       },
+       {
+        "titre": "Warren Buffett’s Timeless Wisdom and AI’s Reality Check",
+        "note": 0.08
+       }
+      ]
+     }
+    },
+    "MC.PA": {
+     "prix": 362.95,
+     "date_prix": "2026-12-17",
+     "indicateurs": {
+      "prix": 362.95,
+      "var_1j": 1.47,
+      "var_5j": -6.14,
+      "var_20j": -6.08,
+      "rsi14": 33.7,
+      "ecart_sma20": -6.23,
+      "volatilite": 27.3
+     },
+     "sentiment": {
+      "score": -0.033,
+      "positifs": 1,
+      "negatifs": 1,
+      "neutres": 1,
+      "titres": [
+       {
+        "titre": "Bernstein downgrades 5 luxury stocks, sees a \"bumpy ride\" for the sector in 2027",
+        "note": -0.9
+       },
+       {
+        "titre": "L’Oréal takes 10% stake in Giorgio Armani Group as part of succession plan",
+        "note": 0.02
+       },
+       {
+        "titre": "Zara overtakes Louis Vuitton owner as Europe’s most valuable retailer",
+        "note": 0.79
+       }
+      ]
+     }
+    },
+    "AIR.PA": {
+     "prix": 196.82,
+     "date_prix": "2026-12-17",
+     "indicateurs": {
+      "prix": 196.82,
+      "var_1j": 0.56,
+      "var_5j": -2.15,
+      "var_20j": -0.67,
+      "rsi14": 48.0,
+      "ecart_sma20": -0.17,
+      "volatilite": 35.8
+     },
+     "sentiment": {
+      "score": 0.285,
+      "positifs": 0,
+      "negatifs": 0,
+      "neutres": 3,
+      "titres": [
+       {
+        "titre": "United Airlines brings Starlink, lie-flat seats to key U.S. routes",
+        "note": 0.34
+       },
+       {
+        "titre": "United Airlines (UAL) Launches Coastliner A321 And Debuts Premium CRJ450",
+        "note": 0.36
+       },
+       {
+        "titre": "UPS orders Boeing 777 freighter aircraft for first time",
+        "note": 0.16
+       }
+      ]
+     }
+    },
+    "BTC-USD": {
+     "prix": 44772.5352,
+     "date_prix": "2026-12-17",
+     "indicateurs": {
+      "prix": 44772.54,
+      "var_1j": 1.78,
+      "var_5j": -5.94,
+      "var_20j": -25.21,
+      "rsi14": 30.1,
+      "ecart_sma20": -10.24,
+      "volatilite": 80.8
+     },
+     "sentiment": {
+      "score": -0.37,
+      "positifs": 0,
+      "negatifs": 3,
+      "neutres": 4,
+      "titres": [
+       {
+        "titre": "CleanSpark sells $372 million in bitcoin to fund Texas AI data centers",
+        "note": 0.1
+       },
+       {
+        "titre": "Bitcoin developer revises quantum defense, new plan dubbed Waystone",
+        "note": 0.17
+       },
+       {
+        "titre": "Block to pay $1B fine, KuCoin's EU troubles, Cleanspark trades bitcoin for Texas power",
+        "note": -0.11
+       },
+       {
+        "titre": "Crypto stocks slide as bitcoin falls back below $45,000",
+        "note": -0.94
+       },
+       {
+        "titre": "Weekly Wrap: Bitcoin Posts Another Losing Week",
+        "note": -0.91
+       },
+       {
+        "titre": "Bitcoin Is Having a Brutal December. What Usually Happens to BTC in January After a December Loss?",
+        "note": -0.89
+       },
+       {
+        "titre": "Bitcoin Crashes Because AI Exposed This Major Flaw, Assessing Portfolio “Dogs,” and Lasting Lessons from Warren Buffett",
+        "note": -0.0
+       }
+      ]
+     }
+    }
+   },
+   "paris": {
+    "ia": {
+     "AAPL": {
+      "d": "VENDRE",
+      "c": 45,
+      "r": "RSI en zone neutre et tendances haussières récentes ont faibli"
+     },
+     "MSFT": {
+      "d": "VENDRE",
+      "c": 45,
+      "r": "RSI en zone neutre et tendances haussières récentes faibles"
+     },
+     "NVDA": {
+      "d": "VENDRE",
+      "c": 45,
+      "r": "RSI en zone neutre et tendances sur 5 et 20 jours divergentes"
+     },
+     "TSLA": {
+      "d": "ATTENDRE",
+      "c": 50,
+      "r": "Tendance sur 5 jours positive mais RSI neutre, signaux de tendances contradictoires"
+     },
+     "AMZN": {
+      "d": "VENDRE",
+      "c": 45,
+      "r": "RSI neutre et tendances sur 5 et 20 jours divergentes"
+     },
+     "GOOGL": {
+      "d": "ATTENDRE",
+      "c": 50,
+      "r": "RSI neutre et tendances contradictoires"
+     },
+     "META": {
+      "d": "ATTENDRE",
+      "c": 50,
+      "r": "RSI neutre et tendances positives mais inégales"
+     },
+     "MC.PA": {
+      "d": "VENDRE",
+      "c": 40,
+      "r": "RSI en zone neutre et tendances baissières sur court et moyen terme"
+     },
+     "AIR.PA": {
+      "d": "VENDRE",
+      "c": 40,
+      "r": "RSI à 48 indique une neutralité, tandis que la tendance sur 5 jours est légèrement negative."
+     },
+     "BTC-USD": {
+      "d": "VENDRE",
+      "c": 45,
+      "r": "RSI en zone neutre et tendances haussières récentes fortement négatives"
+     }
+    },
+    "presse": {
+     "AAPL": {
+      "d": "ACHETER"
+     },
+     "MSFT": {
+      "d": "ACHETER"
+     },
+     "NVDA": {
+      "d": "VENDRE"
+     },
+     "TSLA": {
+      "d": "ATTENDRE"
+     },
+     "AMZN": {
+      "d": "ATTENDRE"
+     },
+     "GOOGL": {
+      "d": "ATTENDRE"
+     },
+     "META": {
+      "d": "ATTENDRE"
+     },
+     "MC.PA": {
+      "d": "ATTENDRE"
+     },
+     "AIR.PA": {
+      "d": "ACHETER"
+     },
+     "BTC-USD": {
+      "d": "VENDRE"
+     }
+    },
+    "suiveur": {
+     "AAPL": {
+      "d": "VENDRE"
+     },
+     "MSFT": {
+      "d": "ATTENDRE"
+     },
+     "NVDA": {
+      "d": "ACHETER"
+     },
+     "TSLA": {
+      "d": "ACHETER"
+     },
+     "AMZN": {
+      "d": "ACHETER"
+     },
+     "GOOGL": {
+      "d": "ACHETER"
+     },
+     "META": {
+      "d": "ACHETER"
+     },
+     "MC.PA": {
+      "d": "VENDRE"
+     },
+     "AIR.PA": {
+      "d": "VENDRE"
+     },
+     "BTC-USD": {
+      "d": "VENDRE"
+     }
+    },
+    "contrarien": {
+     "AAPL": {
+      "d": "ATTENDRE"
+     },
+     "MSFT": {
+      "d": "ATTENDRE"
+     },
+     "NVDA": {
+      "d": "ATTENDRE"
+     },
+     "TSLA": {
+      "d": "ATTENDRE"
+     },
+     "AMZN": {
+      "d": "ATTENDRE"
+     },
+     "GOOGL": {
+      "d": "ATTENDRE"
+     },
+     "META": {
+      "d": "ATTENDRE"
+     },
+     "MC.PA": {
+      "d": "ACHETER"
+     },
+     "AIR.PA": {
+      "d": "ATTENDRE"
+     },
+     "BTC-USD": {
+      "d": "ACHETER"
+     }
+    },
+    "singe": {
+     "AAPL": {
+      "d": "ATTENDRE"
+     },
+     "MSFT": {
+      "d": "VENDRE"
+     },
+     "NVDA": {
+      "d": "VENDRE"
+     },
+     "TSLA": {
+      "d": "ATTENDRE"
+     },
+     "AMZN": {
+      "d": "ATTENDRE"
+     },
+     "GOOGL": {
+      "d": "ATTENDRE"
+     },
+     "META": {
+      "d": "ATTENDRE"
+     },
+     "MC.PA": {
+      "d": "ATTENDRE"
+     },
+     "AIR.PA": {
+      "d": "ATTENDRE"
+     },
+     "BTC-USD": {
+      "d": "VENDRE"
+     }
+    },
+    "paresseux": {
+     "AAPL": {
+      "d": "ACHETER"
+     },
+     "MSFT": {
+      "d": "ACHETER"
+     },
+     "NVDA": {
+      "d": "ACHETER"
+     },
+     "TSLA": {
+      "d": "ACHETER"
+     },
+     "AMZN": {
+      "d": "ACHETER"
+     },
+     "GOOGL": {
+      "d": "ACHETER"
+     },
+     "META": {
+      "d": "ACHETER"
+     },
+     "MC.PA": {
+      "d": "ACHETER"
+     },
+     "AIR.PA": {
+      "d": "ACHETER"
+     },
+     "BTC-USD": {
+      "d": "ACHETER"
+     }
+    },
+    "astrologue": {
+     "AAPL": {
+      "d": "ACHETER"
+     },
+     "MSFT": {
+      "d": "ACHETER"
+     },
+     "NVDA": {
+      "d": "ACHETER"
+     },
+     "TSLA": {
+      "d": "ACHETER"
+     },
+     "AMZN": {
+      "d": "ACHETER"
+     },
+     "GOOGL": {
+      "d": "ACHETER"
+     },
+     "META": {
+      "d": "ACHETER"
+     },
+     "MC.PA": {
+      "d": "ACHETER"
+     },
+     "AIR.PA": {
+      "d": "ACHETER"
+     },
+     "BTC-USD": {
+      "d": "ACHETER"
+     }
+    },
+    "mouton": {
+     "AAPL": {
+      "d": "ACHETER"
+     },
+     "MSFT": {
+      "d": "ACHETER"
+     },
+     "NVDA": {
+      "d": "ATTENDRE"
+     },
+     "TSLA": {
+      "d": "ATTENDRE"
+     },
+     "AMZN": {
+      "d": "ATTENDRE"
+     },
+     "GOOGL": {
+      "d": "ATTENDRE"
+     },
+     "META": {
+      "d": "ATTENDRE"
+     },
+     "MC.PA": {
+      "d": "ACHETER"
+     },
+     "AIR.PA": {
+      "d": "ACHETER"
+     },
+     "BTC-USD": {
+      "d": "VENDRE"
+     }
+    }
+   },
    "resultats": null,
    "date_resultat": null
   }
  ],
- "mis_a_jour": "2026-12-18T01:38+00:00"
+ "mis_a_jour": "2026-12-19T01:32+00:00"
 }
